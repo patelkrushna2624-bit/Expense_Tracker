@@ -1,6 +1,5 @@
 import { FaTrash, FaWallet } from "react-icons/fa";
 
-
 type Props = {
   transactions: any[]; 
   setShowModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -33,7 +32,7 @@ if(transactions.length === 0){
           setDeleteAll(true);
           setShowModal(true)
         }}
-        >
+         >
 
           <FaTrash className="text-red-500 text-lg " />
         </button>

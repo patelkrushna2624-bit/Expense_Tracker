@@ -21,6 +21,10 @@ const App = () => {
     return savedTransactions ? JSON.parse(savedTransactions) : [];
   });
 
+   const [showModal, setShowModal] = useState(false);
+  const [selectId, setSelectId] = useState<number | null>(null);
+  const [deleteAll, setDeleteAll] = useState(false);
+
   const totalIncome = transactions
     .filter((transaction) => transaction.type === "income")
     .reduce((sum, transaction) => sum + transaction.amount, 0);
@@ -31,14 +35,9 @@ const App = () => {
 
   const totalBalance = totalIncome - totalExpense;
 
-  const [showModal, setShowModal] = useState(false);
-  const [selectId, setSelectId] = useState<number | null>(null);
-  const [deleteAll, setDeleteAll] = useState(false);
-
   useEffect(() => {
     localStorage.setItem("transactions", JSON.stringify(transactions));
   }, [transactions]);
-  
 
   return (
     <div className="min-h-screen bg-slate-100">
@@ -47,7 +46,9 @@ const App = () => {
 
         <Balance totalBalance={totalBalance} />
 
-        <Summary totalIncome={totalIncome} totalExpense={totalExpense} />
+        <Summary totalIncome={totalIncome}
+         totalExpense={totalExpense}
+          />
 
         <div className="flex mt-5 lg:flex-row gap-6 items-start">
           <div className="w-[34%]">
