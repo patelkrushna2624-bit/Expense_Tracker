@@ -50,12 +50,12 @@ const App = () => {
          totalExpense={totalExpense}
           />
 
-        <div className="flex mt-5 lg:flex-row gap-6 items-start">
-          <div className="w-[34%]">
+        <div className="flex flex-col mt-5 md:flex-row gap-6 items-start">
+          <div className=" w-full md:w-[34%]">
             <TransactionForm setTransactions={setTransactions} />
           </div>
 
-          <div className="w-[66%] min-h-0">
+          <div className="w-full  md:w-[66%] min-h-0">
             <TransactionList
               transactions={transactions}
               setShowModal={setShowModal}
